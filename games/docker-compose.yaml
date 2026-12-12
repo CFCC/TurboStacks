@@ -11,7 +11,9 @@ services:
   tf2:
     # Don't use latest-x64
     # https://github.com/ValveSoftware/Source-1-Games/issues/5885
-    image: docker.io/cm2network/tf2:latest
+    build:
+      context: ./tf2
+      dockerfile: Dockerfile
     restart: always
     # host requires firewall-cmd
     network_mode: host
@@ -21,6 +23,10 @@ services:
       - /opt/CampFitch/tf2:/home/steam/tf-dedicated:rw
       # /opt/CampFitch/tf2/tf/cfg/server.cfg
       - /opt/logs/games_tf2:/home/steam/Steam/logs:rw
+      - ./tf2/entry.sh:/home/steam/entry.sh:ro
+    environment:
+      - METAMOD_VERSION=1.12
+      - SOURCEMOD_VERSION=1.12
     env_file:
       - /opt/CampFitch/secrets/games
 

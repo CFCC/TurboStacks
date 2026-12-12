@@ -1,7 +1,7 @@
 ---
 services:
   mediawiki:
-    image: docker.io/library/mediawiki:1.45.3
+    image: docker.io/library/mediawiki:1.46.2
     labels:
       traefik.enable: true
       traefik.http.routers.fitchipedia.rule: Host(`fitchipedia.apps.campcomputer.com`)
@@ -35,7 +35,7 @@ services:
     restart: always
 
   jobs:
-    image: docker.io/library/mediawiki:1.45.3
+    image: docker.io/library/mediawiki:1.46.2
     command: php maintenance/run.php runJobs --wait
     volumes:
       - ./LocalSettings.php:/var/www/html/LocalSettings.php:ro
@@ -62,7 +62,7 @@ services:
     restart: always
 
   cron:
-    image: docker.io/library/mediawiki:1.45.3
+    image: docker.io/library/mediawiki:1.46.2
     command: >
       bash -c "while true; do
         php maintenance/run.php CirrusSearch:UpdateSuggesterIndex;
