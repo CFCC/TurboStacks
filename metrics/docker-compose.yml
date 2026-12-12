@@ -18,7 +18,7 @@ services:
       - "traefik.http.routers.prometheus.rule=Host(`prometheus.apps.campcomputer.com`)"
 
   grafana:
-    image: docker.io/grafana/grafana:8.4.4
+    image: docker.io/grafana/grafana:13.4.0
     volumes:
       - grafana:/var/lib/grafana:rw
       - ./grafana/datasources.yaml:/etc/grafana/provisioning/datasources/datasources.yaml:ro
@@ -40,7 +40,7 @@ services:
   blackbox:
     # https://github.com/prometheus/blackbox_exporter/blob/master/README.md
     # https://www.robustperception.io/icmp-pings-with-the-blackbox-exporter
-    image: docker.io/prom/blackbox-exporter:v0.20.0
+    image: docker.io/prom/blackbox-exporter:v0.30.0
     command: '--config.file=/config/blackbox.yml'
     volumes:
       - ./blackbox/blackbox.yml:/config/blackbox.yml
@@ -62,7 +62,7 @@ services:
       - 5201:5201
 
   node:
-    image: quay.io/prometheus/node-exporter:v1.3.1
+    image: quay.io/prometheus/node-exporter:v1.13.1
     command:
       - '--path.rootfs=/host'
     network_mode: host

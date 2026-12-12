@@ -1,7 +1,7 @@
 ---
 services:
   traefik:
-    image: docker.io/library/traefik:v3.7
+    image: docker.io/library/traefik:v3.8.2
     ports:
       - 10.0.0.10:80:80
       - 10.0.0.10:443:443

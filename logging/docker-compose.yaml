@@ -1,7 +1,7 @@
 ---
 services:
   dockhand:
-    image: docker.io/fnsys/dockhand:v1.0.28
+    image: docker.io/fnsys/dockhand:v1.0.61
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock
       - dockhand:/app/data:rw

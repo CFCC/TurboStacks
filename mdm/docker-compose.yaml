@@ -59,7 +59,7 @@ services:
     command: sh -c "chown -R 100:101 /logs /data /vulndb"
 
   fleet:
-    image: fleetdm/fleet:v4.85.0
+    image: fleetdm/fleet:v4.96.0
     depends_on:
       mysql:
         condition: service_healthy
